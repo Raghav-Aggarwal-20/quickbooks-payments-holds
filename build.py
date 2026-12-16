@@ -42,7 +42,7 @@ print("\n\n".join(report))
 
 # chart: thread count by trigger, labelled with median days and n
 counts = db.execute("SELECT trigger, COUNT(*) FROM threads WHERE dup_of IS NULL OR dup_of='' GROUP BY trigger ORDER BY COUNT(*)").fetchall()
-labels = {"new_account_first_large": "New account, first large payment", "limit_exceeded": "Over processing limit",
+labels = {"new_account_first_large": "New account, first large payment", "limit_exceeded": "Over limit or volume mismatch",
           "fee_collection_failure": "Fees couldn't be collected", "unknown": "No reason given", "other": "Other"}
 total = sum(n for _, n in counts)
 fig, ax = plt.subplots(figsize=(8, 0.6 * len(counts) + 1.6), dpi=200)
