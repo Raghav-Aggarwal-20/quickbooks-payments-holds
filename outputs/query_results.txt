@@ -27,6 +27,10 @@ limit_exceeded | 0 | 1 | 0 | 0
 threads | payroll_hit | no_notice | doc_requests | n_with_amount | total_usd_stated
 74 | 0 | 9 | 9 | 9 | 453751.28
 
+-- q6: how much text the evidence rests on
+threads | title_only | quotes_title | doc_request_flag | doc_request_as_top_action
+74 | 30 | 39 | 9 | 6
+
 -- q5: median reported hold days by trigger
 trigger | median_days | n
 

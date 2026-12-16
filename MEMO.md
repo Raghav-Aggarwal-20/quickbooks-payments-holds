@@ -7,7 +7,7 @@
 
 ## Findings
 
-1. **Most posts don't say why the money is held.** In 57 of 74 threads (77%), neither the merchant nor Intuit's reply gives a specific reason. Some of that is thin data: 30 threads are little more than a title. Of the 17 threads that give a reason, 5 are a new account's first payment, 1 is a volume check ("Bank statements did not support the current volume", $136K held) and 11 are other causes, such as a changed bank account, a setup notice or a policy closure. No thread blames a failed fee collection. 9 of 74 merchants say they got no email explaining the hold.
+1. **Most posts don't say why the money is held.** In 57 of 74 threads (77%), neither the merchant nor Intuit's reply gives a specific reason. Some of that is thin data: in 30 threads the post title is the only evidence. Of the 17 threads that give a reason, 5 are a new account's first payment, 1 is a volume check ("Bank statements did not support the current volume", $136K held) and 11 are other causes, such as a changed bank account, a setup notice or a policy closure. No thread blames a failed fee collection. 9 of 74 merchants say they got no email explaining the hold.
 
 2. **Closures carry the most risk to the merchant.** 9 of 74 threads (12%) are accounts that were closed with funds still held, and two merchants say Intuit told them to wait 180 days. Nine threads state an amount, from $152 to $166,000, and five of the nine are $28,000 or more.
 

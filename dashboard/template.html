@@ -79,7 +79,7 @@ td.ev { color: var(--text-secondary); max-width: 520px; }
 
   <div class="charts">
     <div class="card"><h2>Threads by stated trigger</h2><p class="hint">Click a bar to filter the table.</p><div id="c-trigger" role="list"></div></div>
-    <div class="card"><h2>Threads by what Intuit did</h2><p class="hint">Most severe action per thread: closure &gt; reserve &gt; document request &gt; hold.</p><div id="c-action" role="list"></div></div>
+    <div class="card"><h2>Threads by what Intuit did</h2><p class="hint">One action per thread, the most severe: closure &gt; reserve &gt; document request &gt; hold. <span id="doc-note"></span></p><div id="c-action" role="list"></div></div>
   </div>
 
   <div class="card table-card">
@@ -110,6 +110,8 @@ const tiles = [
   [all.filter(r => r.notified === 0).length, "say they got no email or notice"],
   [all.filter(r => r.resolved === "yes").length, "report the funds were released"],
 ];
+const docAll = all.filter(r => r.doc_request === 1).length, docTop = all.filter(r => r.action === "doc_request").length;
+$("doc-note").textContent = `${docAll} threads had a document request; ${docAll - docTop} of them ended in closure, so they count under closure here.`;
 $("tiles").innerHTML = tiles.map(([n, l]) => `<div class="tile"><div class="n">${n}</div><div class="l">${l}</div></div>`).join("");
 
 const opt = (sel, labels) => { sel.innerHTML = `<option value="">All</option>` + Object.entries(labels).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join(""); };

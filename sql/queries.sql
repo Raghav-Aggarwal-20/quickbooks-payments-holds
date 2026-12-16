@@ -24,3 +24,12 @@ SELECT COUNT(*) AS threads,
        SUM(amount_usd IS NOT NULL) AS n_with_amount,
        SUM(amount_usd) AS total_usd_stated
 FROM base;
+
+-- q6: how much text the evidence rests on
+WITH base AS (SELECT * FROM threads WHERE dup_of IS NULL OR dup_of = '')
+SELECT COUNT(*) AS threads,
+       SUM(evidence LIKE 'title:%' AND instr(evidence, '"; ') = 0) AS title_only,
+       SUM(evidence LIKE '%title:%') AS quotes_title,
+       SUM(doc_request = 1) AS doc_request_flag,
+       SUM(action = 'doc_request') AS doc_request_as_top_action
+FROM base;
