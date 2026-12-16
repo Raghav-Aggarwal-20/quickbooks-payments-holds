@@ -1,25 +1,31 @@
-# Good merchants caught by QuickBooks Payments holds
+# QuickBooks Payments holds: what 74 merchant complaints show
 
 **From:** Raghav Aggarwal
-**Data:** 74 public QuickBooks Community threads (75 coded, 1 duplicate merchant), original posts 2025-03-04 to 2026-12-01, coded by hand ([codebook](CODEBOOK.md), [rows](data/coded_threads.csv))
+**Data:** 74 QuickBooks Community threads first posted 2025-03-04 to 2026-12-01, one per merchant, coded by hand ([codebook](CODEBOOK.md), [rows](data/coded_threads.csv), [queries](sql/queries.sql))
+
+**Bottom line:** Merchants who post about a hold usually can't say why it happened, and most say nothing about how it ended. Forum posts can show what a hold feels like to the merchant. They can't size the triggers or time the release, so the test below is built to get those numbers from Intuit's own data.
 
 ## Findings
-<!-- Fill from outputs/query_results.txt. Each finding states a count and n. No numbers until the rows are coded and checked. -->
 
-1. **Most merchants never learn why their money is held.** In 57 of 74 threads (77%) neither the merchant nor Intuit's reply gives a reason. Of the 17 with a stated reason, 11 are other causes (bank-detail changes, risk or policy closures, setup notices), 5 are a new account's first payment and 1 is a volume/limit mismatch ("Bank statements did not support the current volume"). No thread cites a failed fee collection.
-2. **No thread reports a release, so time to release can't be measured.** Released: 0 of 74. Still held at a later follow-up: 1. Unknown: 73. Median hold length: not computable (n=0). Nine of 74 threads (12%) are account closures with funds held; two of these say they were told to wait 180 days.
-3. **Notice and documents are a smaller share than the silence.** 9 of 74 merchants (12%) say they got no email or notice; 3 mention getting one. 9 of 74 were asked for documents, with no single document dominating: bank statements (2), ID (2), "verification documents" (2), a utility or phone bill (2). Payroll was mentioned as hit in 0 of 74.
+1. **Most posts don't say why the money is held.** In 57 of 74 threads (77%), neither the merchant nor Intuit's reply gives a specific reason. Some of that is thin data: 30 threads are little more than a title. Of the 17 threads that give a reason, 5 are a new account's first payment, 1 is a volume check ("Bank statements did not support the current volume", $136K held) and 11 are other causes, such as a changed bank account, a setup notice or a policy closure. No thread blames a failed fee collection. 9 of 74 merchants say they got no email explaining the hold.
+
+2. **Closures carry the most risk to the merchant.** 9 of 74 threads (12%) are accounts that were closed with funds still held, and two merchants say Intuit told them to wait 180 days. Nine threads state an amount, from $152 to $166,000, and five of the nine are $28,000 or more.
+
+3. **Release time and payroll impact don't show up in public posts.** No thread says the funds were released. One merchant posted again to say the money was still held. So the median time to release is unknown (n=0). No merchant mentions payroll (0 of 74).
 
 ![Hold complaints by trigger](outputs/triggers_chart.png)
 
-## Proposed A/B test: show new merchants their limit and documents before the first large invoice
-- **Unit:** new Payments merchants, randomized at account approval.
-- **Treatment:** before the first invoice above the merchant's approved limit, show that limit and the documents a review would need, and let the merchant upload them ahead of time. Internal review thresholds stay hidden.
-- **Control:** current flow.
-- **Primary metrics:** hold rate on first large payments; days from hold to release.
-- **Secondary:** share released without a manual document request; support contacts per held merchant; 90-day merchant retention.
-- **Guardrail:** fraud and chargeback loss per merchant against control, with a non-inferiority margin set by the risk team. Fraud is too rare to be the primary metric.
-- **Why:** finding 1 says the main complaint is not knowing why. The merchant's own limit and document list are already theirs to know; the internal thresholds are what fraudsters would game, so they stay hidden.
+## Proposed A/B test: show new merchants their limit and document list before the first large invoice
 
-## Limits of this data
-Forum posts over-represent merchants who were angry enough to post. This is a sample of friction, not a hold rate, and it can't estimate the false-positive rate. Hold length is only known where a merchant posts a follow-up, and none in this sample reported a release, so resolution time needs internal data. Most threads have a blank or one-line body, which is why "no reason given" is so large. Coded by one person; no second-coder or re-code reliability check was run, so trigger codes carry single-coder error.
+- **Unit:** new Payments merchants, randomized at account approval.
+- **Treatment:** when a merchant creates an invoice above their approved processing limit, show them that limit and the documents a review would ask for, and let them upload those before the customer pays. Internal review thresholds stay hidden.
+- **Control:** the current flow.
+- **Primary metrics:** hold rate on the first invoice above the limit; days from hold to release.
+- **Secondary:** share of reviews closed without a manual document request; support contacts per held merchant; 90-day retention.
+- **Guardrail:** fraud and chargeback loss per merchant, with a non-inferiority margin set by the risk team. Fraud is too rare to be the primary metric.
+
+New accounts and volume checks are the triggers a merchant could see coming, and they account for 5 of the 9 document requests in the sample (bank statements, ID, a utility or phone bill, company documents). Showing the merchant their own limit gives nothing away to fraudsters. Showing the internal thresholds would, so they stay hidden.
+
+## Limits
+
+Merchants who post on a forum are the ones having a bad time, so this is a sample of friction, not a hold rate, and it can't estimate how many holds were false positives. Threads came from keyword searches of the Community, so the mix of triggers depends on the search terms. One person coded every thread, and no second-coder check was run.
