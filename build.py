@@ -2,7 +2,7 @@
 
 Usage: python3 build.py [path/to/coded_threads.csv] [output_dir]
 """
-import csv, sqlite3, statistics, sys
+import csv, json, sqlite3, statistics, sys
 from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
@@ -22,6 +22,17 @@ cols = [r[1] for r in db.execute("PRAGMA table_info(threads)")]
 with open(src, newline="") as f:
     rows = [[(float(r[c]) if c in NUM and r.get(c, "").strip() else (r.get(c, "").strip() or None)) for c in cols]
             for r in csv.DictReader(f)]
+# check codes against CODEBOOK.md before anything is counted
+ALLOWED = {"trigger": {"new_account_first_large", "limit_exceeded", "fee_collection_failure", "other", "unknown"},
+           "action": {"hold", "doc_request", "closure", "reserve"}, "resolved": {"yes", "no", "unknown"}}
+for r in rows:
+    rec = dict(zip(cols, r))
+    bad = [c for c, ok in ALLOWED.items() if rec[c] not in ok]
+    assert not bad, f"thread {rec['thread_id']}: bad {bad}"
+    assert rec["evidence"], f"thread {rec['thread_id']}: no evidence"
+    assert rec["doc_request"] in (0, 1) and rec["payroll_hit"] in (0, 1), f"thread {rec['thread_id']}: flag not 0/1"
+    assert "2025-01-01" <= rec["post_date"] <= "2026-12-15", f"thread {rec['thread_id']}: date out of range"
+assert len({r[0] for r in rows}) == len(rows), "duplicate thread_id"
 db.executemany(f"INSERT INTO threads VALUES ({','.join('?' * len(cols))})", rows)
 
 report = []
@@ -61,3 +72,12 @@ fig.text(0.01, 0.01, "Source: public QuickBooks Community threads, coded by hand
 fig.tight_layout(rect=(0, 0.04, 1, 1))
 fig.savefig(out / "triggers_chart.png")
 print(f"\nwrote {out/'triggers_chart.png'}")
+
+# interactive dashboard: one self-contained HTML file, data embedded
+actions = {"hold": "Hold only", "doc_request": "Asked for documents", "reserve": "Reserve", "closure": "Account closed"}
+data = {"trigger_labels": labels, "action_labels": actions,
+        "rows": [dict(zip(cols, r)) for r in db.execute("SELECT * FROM threads ORDER BY post_date")]}
+html = (ROOT / "dashboard/template.html").read_text().replace("/*DATA*/", json.dumps(data).replace("</", "<\\/"))
+(ROOT / "docs").mkdir(exist_ok=True)
+(ROOT / "docs/index.html").write_text(html)
+print(f"wrote {ROOT/'docs/index.html'}")
