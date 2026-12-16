@@ -1,22 +1,22 @@
 # QuickBooks Payments holds: coding public merchant complaints
 
-I read 106 QuickBooks Community threads from 2025-2026 where a merchant said QuickBooks Payments held their money, and hand-coded the 74 that qualified (one per merchant). The goal: see which triggers show up in hold complaints, what Intuit did, and whether the threads say how long holds last. That feeds a one-page memo with three findings and one A/B test.
+I read 107 QuickBooks Community threads from 2025-2026 where a merchant said QuickBooks Payments held their money, and hand-coded the 75 that qualified (one per merchant). The goal: see which triggers show up in hold complaints, what Intuit did, and whether the threads say how long holds last. That feeds a one-page memo with three findings and one A/B test.
 
 - **Memo:** [MEMO.md](MEMO.md)
 - **Interactive dashboard:** https://raghav-aggarwal-20.github.io/quickbooks-payments-holds/ (source: [docs/index.html](docs/index.html), also works offline). Click a bar to filter, search the quotes, and open any source thread.
 - **Coded rows:** [data/coded_threads.csv](data/coded_threads.csv), every code backed by an exact quote in `evidence`
 
 ## What the data shows
-| | threads (of 74) |
+| | threads (of 75) |
 |---|---|
 | No reason stated by the merchant or Intuit | 57 |
 | New account, first payment | 5 |
-| Over limit or volume mismatch | 1 |
+| Over limit or volume mismatch | 2 |
 | Account closed with funds held | 9 |
 | Merchant says they got no email or notice | 9 |
-| Asked for documents | 9 |
+| Asked for documents | 10 |
 | Funds reported released | 0 |
-| Payroll mentioned | 0 |
+| Payroll hit | 1 |
 
 Forum posts come from merchants having a bad time, so this is a sample of friction, not a hold rate. Release times have to come from Intuit's own data; no thread reports one.
 

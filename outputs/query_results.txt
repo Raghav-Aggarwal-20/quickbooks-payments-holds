@@ -1,13 +1,13 @@
 -- q1: threads and share by trigger
 trigger | n | pct
-unknown | 57 | 77.0
-other | 11 | 14.9
-new_account_first_large | 5 | 6.8
-limit_exceeded | 1 | 1.4
+unknown | 57 | 76.0
+other | 11 | 14.7
+new_account_first_large | 5 | 6.7
+limit_exceeded | 2 | 2.7
 
 -- q2: trigger x action
 trigger | action | n
-limit_exceeded | doc_request | 1
+limit_exceeded | doc_request | 2
 new_account_first_large | doc_request | 4
 new_account_first_large | hold | 1
 other | hold | 6
@@ -21,15 +21,15 @@ trigger | released | still_held | unknown | n_with_days
 unknown | 0 | 0 | 57 | 0
 other | 0 | 0 | 11 | 0
 new_account_first_large | 0 | 0 | 5 | 0
-limit_exceeded | 0 | 1 | 0 | 0
+limit_exceeded | 0 | 1 | 1 | 0
 
 -- q4: payroll hit, no notice, dollar amounts stated
 threads | payroll_hit | no_notice | doc_requests | n_with_amount | total_usd_stated
-74 | 0 | 9 | 9 | 9 | 453751.28
+75 | 1 | 9 | 10 | 10 | 503751.28
 
 -- q6: how much text the evidence rests on
 threads | title_only | quotes_title | doc_request_flag | doc_request_as_top_action
-74 | 30 | 39 | 9 | 6
+75 | 30 | 39 | 10 | 7
 
 -- q5: median reported hold days by trigger
 trigger | median_days | n
