@@ -3,7 +3,7 @@
 I read 106 QuickBooks Community threads from 2025-2026 where a merchant said QuickBooks Payments held their money, and hand-coded the 74 that qualified (one per merchant). The goal: see which triggers show up in hold complaints, what Intuit did, and whether the threads say how long holds last. That feeds a one-page memo with three findings and one A/B test.
 
 - **Memo:** [MEMO.md](MEMO.md)
-- **Interactive dashboard:** [docs/index.html](docs/index.html) (one self-contained file; download and open it in a browser, no internet needed). Click a bar to filter, search the quotes, and open any source thread.
+- **Interactive dashboard:** https://raghav-aggarwal-20.github.io/quickbooks-payments-holds/ (source: [docs/index.html](docs/index.html), also works offline). Click a bar to filter, search the quotes, and open any source thread.
 - **Coded rows:** [data/coded_threads.csv](data/coded_threads.csv), every code backed by an exact quote in `evidence`
 
 ## What the data shows

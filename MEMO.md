@@ -1,7 +1,7 @@
 # QuickBooks Payments holds: what 74 merchant complaints show
 
 **From:** Raghav Aggarwal
-**Data:** 74 QuickBooks Community threads first posted 2025-03-04 to 2026-12-01, one per merchant, coded by hand ([codebook](CODEBOOK.md), [rows](data/coded_threads.csv), [queries](sql/queries.sql), [interactive dashboard](docs/index.html))
+**Data:** 74 QuickBooks Community threads first posted 2025-03-04 to 2026-12-01, one per merchant, coded by hand ([codebook](CODEBOOK.md), [rows](data/coded_threads.csv), [queries](sql/queries.sql), [interactive dashboard](https://raghav-aggarwal-20.github.io/quickbooks-payments-holds/))
 
 **Bottom line:** Merchants who post about a hold usually can't say why it happened, and most say nothing about how it ended. Forum posts can show what a hold feels like to the merchant. They can't size the triggers or time the release, so the test below is built to get those numbers from Intuit's own data.
 
